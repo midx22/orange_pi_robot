@@ -1,0 +1,8 @@
+# 1. 必须是你的“节点名称”
+my_param_talker:
+  # 2. 必须有这个 ros__parameters 的“命名空间”
+  ros__parameters:
+
+    # 3. (核心) 这就是你的参数！
+    #    它的值会“覆盖”代码里的“默认值”
+    my_greeting: "你好！我来自 YAML 文件！"

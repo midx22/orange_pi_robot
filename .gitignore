@@ -1,0 +1,17 @@
+# 忽略编译产生的中间文件
+build/
+install/
+log/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 编辑器临时文件
+.vscode/
+.idea/
+*.swp
+*~
+
+# 忽略系统级的大文件（可选）
+*.bag

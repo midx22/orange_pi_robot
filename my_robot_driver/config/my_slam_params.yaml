@@ -1,0 +1,69 @@
+slam_toolbox:
+  ros__parameters:
+
+    # Plugin params (保持不变)
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # ROS Parameters
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link  # <--- 【修改】改成 base_link，省去那个补丁命令
+    scan_topic: /scan
+    use_map_saver: true
+    mode: mapping 
+
+    debug_logging: false
+    throttle_scans: 2      # <--- 【修改】改成 2，丢弃一半数据，极大降低延迟
+    transform_publish_period: 0.05 
+    map_update_interval: 10.0
+    resolution: 0.1
+    min_laser_range: 0.1   # <--- 【建议】改成 0.1 过滤极近噪点
+    max_laser_range: 8.0 
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2 # <--- 【修改】改成 0.2，容忍更高的延迟，减少报错
+    tf_buffer_duration: 30.
+    stack_size_to_use: 40000000 
+    enable_interactive_mode: true
+
+    # General Parameters
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.5
+    minimum_travel_heading: 0.5
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 8.0 # <--- 【建议】改成 8.0，匹配你的雷达最大距离
+    link_match_minimum_response_fine: 0.1  
+    link_scan_maximum_distance: 1.5
+    loop_search_maximum_distance: 3.0
+    do_loop_closing: true 
+    loop_match_minimum_chain_size: 10           
+    loop_match_maximum_variance_coarse: 3.0  
+    loop_match_minimum_response_coarse: 0.35    
+    loop_match_minimum_response_fine: 0.45
+
+    # Correlation Parameters
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.05 # <--- 【修改】改成 0.05，降低算力消耗
+    correlation_search_space_smear_deviation: 0.1 
+
+    # Loop Closure Parameters
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # Scan Matcher Parameters (保持不变)
+    distance_variance_penalty: 0.5      
+    angle_variance_penalty: 1.0    
+    fine_search_angle_offset: 0.00349     
+    coarse_search_angle_offset: 0.349   
+    coarse_angle_resolution: 0.0349        
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    min_pass_through: 2
+    occupancy_threshold: 0.1
